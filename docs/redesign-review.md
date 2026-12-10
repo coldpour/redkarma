@@ -2,21 +2,23 @@
 
 The `codex/redesign` branch and its draft pull request are the shared workspace for the redesign. The first preview shows the existing site; design changes follow as commits on this branch.
 
-## Netlify connection (one-time)
+## Connected hosting
 
-1. Sign in to Netlify and import the GitHub repository `coldpour/redkarma`.
-2. Use an existing team and name the project `redkarma-design-preview` if available.
-3. Use `codex/redesign` as the project's production branch. This is a review-only Netlify project.
-4. Set build command to `node scripts/build-netlify.mjs` and publish directory to `dist`. The branch's `netlify.toml` supplies these settings.
-5. Enable Deploy Previews for pull requests against any branch (including this draft PR targeting `main`). If GitHub authorization is needed, grant access only to this repository.
-6. Keep the existing `redkarma13.com` domain and DNS on GitHub Pages.
-7. Verify the PR's Netlify check succeeds and open its actual preview URL before sharing.
+- Designer preview: https://redkarma-design-preview.netlify.app/
+- Draft PR: https://github.com/coldpour/redkarma/pull/2
+- Netlify project: https://app.netlify.com/projects/redkarma-design-preview
+- Netlify deploy branch: `codex/redesign` (called the production branch within this review-only Netlify project).
+- Additional branch deploys: None. `main` is excluded from Netlify branch builds.
+- Build command: `node scripts/build-netlify.mjs`; publish directory: `dist`.
+- Live site: https://redkarma13.com/ remains on GitHub Pages, publishing the root of `main`.
 
-No secrets or paid add-ons are required by this site's build. Check the selected Netlify plan's usage limits before enabling builds.
+This is a shared branch preview, not a PR-specific Deploy Preview. Netlify only generates PR-specific previews when the target branch is enabled for deployment. PR #2 targets `main`, which is deliberately excluded from Netlify builds. Use the shared preview URL for designer review and the PR for feedback and approval.
+
+Preview builds and traffic still count toward the Netlify team's usage limits.
 
 ## Iteration
 
-Push revisions to `codex/redesign`. After each successful preview build, the same PR preview URL serves the latest revision. Share that URL for ongoing review; use an individual deploy permalink when comparing a fixed revision.
+Push revisions to `codex/redesign`. After each successful preview build, the same shared preview URL serves the latest revision. Share that URL for ongoing review; use an individual deploy permalink when comparing a fixed revision.
 
 Record feedback in the PR discussion with the page/section, device or viewport, screenshot, and requested change. Review desktop composition, then mobile layout and navigation, then polish. Leave the PR in draft until approved.
 
