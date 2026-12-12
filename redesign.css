@@ -384,6 +384,7 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     }
     .redesign-home .shows:not(.past) .show-item {
         grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
         align-content: start;
         justify-items: center;
         gap: 1rem;
@@ -395,5 +396,10 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
         align-self: end;
         justify-content: center;
         width: 100%;
+        min-height: 3.25rem;
+    }
+    /* Reserve matching footers only while a visible show has a CTA. */
+    .redesign-home .shows:not(.past) .shows-list:has(.show-item:not(.is-past) .show-action:not(.show-action-placeholder)) .show-action-placeholder {
+        display: flex;
     }
 }
