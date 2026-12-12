@@ -163,17 +163,17 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     .poster-masthead { margin-bottom: .65rem; }
     .poster-wordmark, .poster-tagline { letter-spacing: 0; }
     .poster-grid {
-        /* Four links first, then a three-column collage for the supporting art. */
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        grid-template-rows: repeat(2, minmax(0, .74fr)) repeat(2, minmax(0, 1fr));
+        /* Keep the tall illustrated collage; Upcoming trades places with the green tile. */
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(4, minmax(0, 1fr));
         grid-template-areas:
-            "upcoming upcoming upcoming merch merch merch"
-            "band band band contact contact contact"
-            "green green sepia sepia pink pink"
-            "charcoal charcoal slate slate ochre ochre";
-        aspect-ratio: .96;
+            "upcoming sepia contact"
+            "merch slate band"
+            "charcoal slate pink"
+            "green slate ochre";
+        aspect-ratio: .77;
     }
     .poster-sepia { display: flex; }
-    a.poster-tile { font-size: clamp(1.15rem, 7cqw, 2.25rem); }
-    .poster-portrait { width: 70%; height: 58%; }
+    a.poster-tile { font-size: clamp(.81rem, 4.65cqw, 1.65rem); }
+    .poster-portrait { width: 70%; height: 80%; }
 }

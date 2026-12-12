@@ -34,7 +34,7 @@ The Netlify copy sends `X-Robots-Tag: noindex, nofollow` to discourage indexing.
 - Dusty pink paper, a tall high-contrast serif masthead above the grid, and tight black seams.
 - Desktop uses a five-column, two-row collage; the four links are in the top row.
 - The dusty pink background continues to the footer. The site’s existing display serif (`eras.ttf`, ARB 08 Extreme Roman) is used for headings on the homepage and show archive.
-- The phone layout puts all four navigation tiles in a 2×2 grid at the top, with Upcoming at the upper left. The supporting photo tiles sit below in a three-column collage. The masthead stays above both.
+- The phone layout keeps the tall three-column collage and its blue center block. Upcoming is at the upper left; the other links stay in their original cells.
 
 ### Add the Cloudinary artwork
 
