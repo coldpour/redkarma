@@ -414,7 +414,7 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     }
 }
 
-/* Keep the closing bio close to booking and sized like supporting copy. */
+/* Keep the closing bio close to booking, with more presence on desktop. */
 .redesign-home .booking { padding-bottom: 1rem; }
 .redesign-home .bio { padding: 1rem 0 1.75rem; }
 .redesign-home .bio .container { max-width: 44rem; }
@@ -423,4 +423,17 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     line-height: 1.6;
     white-space: normal;
     margin: 0;
+}
+
+@media (min-width: 960px) {
+    .redesign-home .bio { padding: 1.5rem 0 2.5rem; }
+    .redesign-home .bio .container {
+        width: min(71%, 56rem);
+        max-width: none;
+        padding-inline: 0;
+    }
+    .redesign-home .bio .text {
+        font-size: clamp(1.25rem, 1.6vw, 1.75rem);
+        line-height: 1.5;
+    }
 }
