@@ -222,6 +222,13 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
 }
 .redesign-home .social-link:hover { background-color: #fff5eb; }
 
+.redesign-home .merch > .container {
+    width: min(94%, 84rem);
+    max-width: none;
+    padding-inline: 0;
+    container-type: inline-size;
+}
+
 /* Native horizontal scrolling works without JavaScript; buttons are an enhancement. */
 .merch-track {
     display: grid;
@@ -236,6 +243,9 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     scroll-snap-type: x mandatory;
     scroll-padding-inline: .35rem;
     text-align: left;
+}
+@container (min-width: 64rem) {
+    .merch-track { grid-auto-columns: calc((100% - 3.4rem) / 5); }
 }
 .merch-track li { min-width: 0; scroll-snap-align: start; }
 .merch-product {
