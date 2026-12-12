@@ -31,9 +31,14 @@ The Netlify copy sends `X-Robots-Tag: noindex, nofollow` to discourage indexing.
 
 ## Design direction
 
-- Dusty pink background, oversized condensed title, tinted photo collage, and central portrait cutout.
-- Desktop photo tiles link to homepage sections: Upcoming, Merch, The Band, Contact.
-- Mobile recomposes the opening with four large links in a two-by-two grid and an unobstructed portrait.
-- Section links scroll to shareable anchors; past shows and the external shop remain separate destinations.
-- Preserve ticket links, mailing-list signup, booking details, and the stage page.
+- Dusty pink paper, a tall high-contrast serif masthead above the grid, and tight black seams.
+- Desktop uses a five-column, two-row collage; the four links are in the top row.
+- The phone layout switches to the tall poster’s three-column palette while keeping the masthead above the collage. The same four links retain their section anchors.
 
+### Add the Cloudinary artwork
+
+No reference photos, placeholder photos, or cutouts are checked in. The color blocks display until artwork is available. The design expects one crop per tile and a transparent PNG or WebP for the center cutout.
+
+In `redesign.css`, replace `--portrait: none` with `url("https://res.cloudinary.com/…")`. For each tile rule, replace its commented `--photo` slot with the corresponding Cloudinary delivery URL. Tile names map to the colors in the collage. The sepia slot appears only on phones. Set `--position` on a tile to adjust its crop without changing the layout. Use approved, web-sized images (and a transparent center cutout with no pink rectangle behind it).
+
+Keep the previous show, ticket, merch, mailing list, booking, and stage destinations. The old hero reel is available on demand in The Band section.

@@ -1,0 +1,138 @@
+/* Homepage only. Cloudinary URLs belong in the slots below, not in the repo. */
+@font-face {
+    font-family: "Bodoni Moda";
+    src: url("assets/fonts/bodoni-moda-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+}
+.rk-poster {
+    --poster-paper: #c594af;
+    --poster-ink: #1c1920;
+    --poster-serif: "Bodoni Moda", Didot, "Bodoni MT", "Times New Roman", serif;
+    --portrait: none; /* url("https://res.cloudinary.com/...") for the transparent cutout */
+    padding: clamp(1.8rem, 5.4vw, 5.3rem) 0 clamp(2.3rem, 7.2vw, 7rem);
+    color: var(--poster-ink);
+    background: var(--poster-paper);
+}
+.poster-sheet { width: min(71%, 74rem); margin-inline: auto; container-type: inline-size; }
+.poster-masthead { margin-bottom: clamp(.65rem, 1.45vw, 1.45rem); }
+.poster-type { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
+.poster-wordmark, .poster-tagline {
+    font-family: var(--poster-serif);
+    font-weight: 800;
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 24;
+}
+.poster-wordmark { font-size: 203px; }
+.poster-tagline { font-size: 78px; }
+.poster-sr, .poster-skip:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.poster-skip:focus {
+    position: absolute;
+    z-index: 5;
+    top: .8rem;
+    left: .8rem;
+    padding: .6rem .85rem;
+    color: #161219;
+    background: #fff7e3;
+}
+.poster-grid {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "upcoming merch slate band contact"
+        "green charcoal slate pink ochre";
+    aspect-ratio: 2.55;
+    gap: 2px;
+    background: var(--poster-ink);
+    border: clamp(3px, .45vw, 7px) solid var(--poster-ink);
+}
+.poster-tile {
+    --photo: none;
+    --position: center;
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    align-items: flex-end;
+    justify-content: center;
+    background-color: var(--tint);
+}
+.poster-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--photo) var(--position) / cover no-repeat;
+}
+a.poster-tile {
+    color: #fff5dd;
+    text-decoration: none;
+    font: 800 clamp(.82rem, 3.25cqw, 2.55rem)/.95 var(--poster-serif);
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 24;
+    text-transform: uppercase;
+}
+a.poster-tile span {
+    z-index: 3;
+    width: 100%;
+    padding: 1.04em .05em .18em;
+    white-space: nowrap;
+    background: linear-gradient(transparent, rgb(18 14 20 / .75));
+    text-shadow: 0 1px 2px #1a1219;
+}
+a.poster-tile:hover span, a.poster-tile:focus-visible span { text-decoration: underline; text-underline-offset: .12em; }
+a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-offset: -4px; }
+.poster-upcoming { grid-area: upcoming; --tint: #8b8b71; /* --photo: url("..."); */ }
+.poster-merch { grid-area: merch; --tint: #ac645c; /* --photo: url("..."); */ }
+.poster-band { grid-area: band; --tint: #66a3a8; /* --photo: url("..."); */ }
+.poster-contact { grid-area: contact; --tint: #81788e; /* --photo: url("..."); */ }
+.poster-green { grid-area: green; --tint: #709381; /* --photo: url("..."); */ }
+.poster-sepia { display: none; grid-area: sepia; --tint: #9a8868; /* --photo: url("..."); */ }
+.poster-slate { grid-area: slate; --tint: #47546a; /* --photo: url("..."); */ }
+.poster-charcoal { grid-area: charcoal; --tint: #56594e; /* --photo: url("..."); */ }
+.poster-pink { grid-area: pink; --tint: #a86e87; /* --photo: url("..."); */ }
+.poster-ochre { grid-area: ochre; --tint: #807451; /* --photo: url("..."); */ }
+.poster-portrait {
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    left: 50%;
+    width: 48%;
+    height: 105%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: var(--portrait) center bottom / contain no-repeat;
+}
+.redesign-home [id] { scroll-margin-top: 1rem; }
+.redesign-home .preview-video { width: min(100%, 24rem); height: auto; aspect-ratio: 9 / 16; }
+@media (max-width: 650px) {
+    .poster-sheet { width: min(88%, 35rem); }
+    .poster-masthead { margin-bottom: .65rem; }
+    .poster-wordmark, .poster-tagline { letter-spacing: 0; }
+    .poster-grid {
+        /* Same tile palette as the tall poster reference; title stays above it. */
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(4, minmax(0, 1fr));
+        grid-template-areas:
+            "green sepia contact"
+            "merch slate band"
+            "charcoal slate pink"
+            "upcoming slate ochre";
+        aspect-ratio: .77;
+    }
+    .poster-sepia { display: flex; }
+    a.poster-tile { font-size: clamp(.81rem, 4.65cqw, 1.65rem); }
+    .poster-portrait { width: 70%; height: 80%; }
+}

@@ -5,37 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Red Karma: Taylor Swift Tribute</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="redesign.css">
     <link rel="icon" type="image/png" href="favicon.png">
 </head>
-<body>
+<body class="redesign-home">
 
-<section class="hero">
-    <canvas class="aurora-canvas" id="aurora-canvas" aria-label="Aurora borealis animation"></canvas>
-    <div class="filter"></div>
-    <div class="backdrop gradient"></div>
-    <div class="title">
-        <h1 class="band-name">RED KARMA</h1>
-        <p class="tagline">A Tribute To Taylor Swift</p>
+<a class="poster-skip" href="#shows">Skip to upcoming shows</a>
+<main>
+<section class="rk-poster" aria-labelledby="poster-title">
+    <div class="poster-sheet">
+        <header class="poster-masthead">
+            <h1 id="poster-title" class="poster-sr">Red Karma</h1>
+            <p class="poster-sr">A Tribute to Taylor Swift</p>
+            <svg viewBox="0 0 1000 227" aria-hidden="true" focusable="false" class="poster-type">
+                <text class="poster-wordmark" x="500" y="148" text-anchor="middle" textLength="910" lengthAdjust="spacingAndGlyphs">RED KARMA</text>
+                <text class="poster-tagline" x="500" y="220" text-anchor="middle" textLength="904" lengthAdjust="spacingAndGlyphs">A TRIBUTE TO TAYLOR SWIFT</text>
+            </svg>
+        </header>
+        <nav class="poster-grid" aria-label="Explore Red Karma">
+            <a class="poster-tile poster-upcoming" href="#shows"><span>Upcoming</span></a>
+            <a class="poster-tile poster-merch" href="#merch"><span>Merch</span></a>
+            <a class="poster-tile poster-band" href="#bio"><span>The Band</span></a>
+            <a class="poster-tile poster-contact" href="#booking"><span>Contact</span></a>
+            <div class="poster-tile poster-green" aria-hidden="true"></div>
+            <div class="poster-tile poster-sepia" aria-hidden="true"></div>
+            <div class="poster-tile poster-slate" aria-hidden="true"></div>
+            <div class="poster-tile poster-charcoal" aria-hidden="true"></div>
+            <div class="poster-tile poster-pink" aria-hidden="true"></div>
+            <div class="poster-tile poster-ochre" aria-hidden="true"></div>
+            <div class="poster-portrait" aria-hidden="true"></div>
+        </nav>
     </div>
-
-    <iframe class="hero-video"
-            src="https://www.youtube.com/embed/CcBgC2P_w1E?autoplay=1&mute=1&loop=1&controls=1&list=PL6JcMPfFFmjeqdlKNvtzu6kum2bX6OoXs&controls=0&showinfo=0&rel=0"
-            allow="autoplay; encrypted-media"
-            allowfullscreen>
-    </iframe>
 </section>
-
-<section id="bio" class="bio">
-    <div class="container">
-        <p class="text">
-            Red Karma is the ultimate Taylor Swift tribute band.
-            Dedicated to faithfully reproducing Taylor's iconic songs,
-            Red Karma delivers a captivating performance
-            that keeps fans of all ages coming back for more.
-        </p>
-    </div>
-</section>
-
 
 <section id="shows" class="shows">
     <div class="container">
@@ -551,6 +552,22 @@
     </div>
 </section>
 
+<section id="bio" class="bio">
+    <div class="container">
+        <h2>The Band</h2>
+        <p class="text">
+            Red Karma is the ultimate Taylor Swift tribute band.
+            Dedicated to faithfully reproducing Taylor's iconic songs,
+            Red Karma delivers a captivating performance
+            that keeps fans of all ages coming back for more.
+        </p>
+    </div>
+    <iframe class="preview-video" title="Red Karma live concert reel" loading="lazy"
+            src="https://www.youtube-nocookie.com/embed/CcBgC2P_w1E?rel=0"
+            allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</section>
+
+
 <section id="merch" class="merch">
     <div class="container">
         <h2>Merch</h2>
@@ -656,13 +673,12 @@
     </iframe>
 </section>
 
+</main>
 <footer class="footer">
     <div class="container">
         <p>&copy; 2025 Red Karma. All rights reserved.</p>
     </div>
 </footer>
-<script src="sparkle-trail.js" defer></script>
-<script src="aurora.js" defer></script>
 <script src="filter-past-shows.js" defer></script>
 </body>
 </html>
