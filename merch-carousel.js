@@ -3,7 +3,9 @@ document.querySelectorAll('[data-merch-carousel]').forEach((carousel) => {
   const controls = carousel.querySelector('.merch-carousel-controls');
   const previous = controls.querySelector('[data-step="-1"]');
   const next = controls.querySelector('[data-step="1"]');
-  const items = Array.from(list.children);
+  const desktopItems = Array.from(list.children);
+  let items = desktopItems;
+  const mobile = window.matchMedia('(max-width: 768px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (items.length < 2) return;
   const update = () => {
@@ -12,6 +14,17 @@ document.querySelectorAll('[data-merch-carousel]').forEach((carousel) => {
     previous.disabled = list.scrollLeft < 2;
     next.disabled = list.scrollLeft >= limit - 2;
   };
+  const reorder = () => {
+    // Keep reading and keyboard order aligned with the visible carousel.
+    items = mobile.matches
+      ? [...desktopItems].sort((a, b) => Number(a.dataset.mobileOrder) - Number(b.dataset.mobileOrder))
+      : desktopItems;
+    list.append(...items);
+    list.scrollLeft = 0;
+    update();
+  };
+  mobile.addEventListener('change', reorder);
+  reorder();
   controls.querySelectorAll('button').forEach((button) => {
     button.addEventListener('click', () => {
       const step = items[1].offsetLeft - items[0].offsetLeft;
