@@ -175,16 +175,15 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     .poster-masthead { width: min(88%, 35rem); margin: 0 auto .65rem; }
     .poster-wordmark, .poster-tagline { letter-spacing: 0; }
     .poster-grid {
-        /* Three full-width rows; the video spans the lower two center cells. */
+        /* Two full-width rows with the video spanning the center from the top. */
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
         grid-template-areas:
-            "upcoming sepia contact"
-            "merch slate band"
-            "charcoal slate pink";
-        aspect-ratio: 1.03;
+            "upcoming slate contact"
+            "merch slate band";
+        aspect-ratio: 1.545;
     }
-    .poster-sepia { display: flex; }
+    .poster-sepia, .poster-charcoal, .poster-pink,
     .poster-green, .poster-ochre { display: none; }
     a.poster-tile { font-size: clamp(.81rem, 4.65cqw, 1.65rem); }
     .poster-portrait { width: 70%; height: 80%; }
