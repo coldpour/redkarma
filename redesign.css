@@ -367,3 +367,33 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     }
     .redesign-home .shows:not(.past) .show-action .btn { width: auto; }
 }
+
+/* On desktop, give the show dates the same horizontal presence as the poster. */
+@media (min-width: 960px) {
+    .redesign-home .rk-poster { padding-bottom: clamp(2.3rem, 4vw, 4rem); }
+    .redesign-home .shows:not(.past) { padding: 48px 0 64px; }
+    .redesign-home .shows:not(.past) > .container {
+        width: min(71%, 74rem);
+        max-width: none;
+        padding-inline: 0;
+    }
+    .redesign-home .shows:not(.past) .shows-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+    .redesign-home .shows:not(.past) .show-item {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        justify-items: center;
+        gap: 1rem;
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+    .redesign-home .shows:not(.past) .show-details { text-align: center; }
+    .redesign-home .shows:not(.past) .show-action {
+        align-self: end;
+        justify-content: center;
+        width: 100%;
+    }
+}
