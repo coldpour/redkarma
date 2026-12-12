@@ -1,15 +1,18 @@
 /* Homepage only. Cloudinary URLs belong in the slots below, not in the repo. */
-@font-face {
-    font-family: "Bodoni Moda";
-    src: url("assets/fonts/bodoni-moda-latin.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 800;
-    font-display: swap;
-}
-.rk-poster {
+.redesign-home,
+.redesign-archive {
     --poster-paper: #c594af;
     --poster-ink: #1c1920;
-    --poster-serif: "Bodoni Moda", Didot, "Bodoni MT", "Times New Roman", serif;
+    --poster-serif: eras, Didot, "Bodoni MT", "Times New Roman", serif;
+    --text-color-primary: var(--poster-ink);
+    --text-color-secondary: #372331;
+    --text-color-tertiary: #4f2d43;
+    --primary-color-rgb: 94, 37, 64;
+    --primary-color-hover-rgb: 71, 24, 49;
+    background: var(--poster-paper);
+    color: var(--poster-ink);
+}
+.rk-poster {
     --portrait: none; /* url("https://res.cloudinary.com/...") for the transparent cutout */
     padding: clamp(1.8rem, 5.4vw, 5.3rem) 0 clamp(2.3rem, 7.2vw, 7rem);
     color: var(--poster-ink);
@@ -20,9 +23,7 @@
 .poster-type { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
 .poster-wordmark, .poster-tagline {
     font-family: var(--poster-serif);
-    font-weight: 800;
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" 24;
+    font-weight: 400;
 }
 .poster-wordmark { font-size: 203px; }
 .poster-tagline { font-size: 78px; }
@@ -79,9 +80,7 @@
 a.poster-tile {
     color: #fff5dd;
     text-decoration: none;
-    font: 800 clamp(.82rem, 3.25cqw, 2.55rem)/.95 var(--poster-serif);
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" 24;
+    font: 400 clamp(.82rem, 3.25cqw, 2.55rem)/.95 var(--poster-serif);
     text-transform: uppercase;
 }
 a.poster-tile span {
@@ -115,6 +114,48 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     pointer-events: none;
     background: var(--portrait) center bottom / contain no-repeat;
 }
+:is(.redesign-home, .redesign-archive) :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--poster-serif);
+    font-weight: 400;
+}
+:is(.redesign-home, .redesign-archive) h2 {
+    font-size: clamp(2.1rem, 6vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: .035em;
+    text-wrap: balance;
+}
+.redesign-home .bio,
+.redesign-archive .past-hero {
+    background: transparent;
+}
+.redesign-archive .past-hero .title { padding: 2.3rem 1rem 1.2rem; white-space: normal; }
+.redesign-archive .past .show-details { min-width: 0; overflow-wrap: anywhere; }
+.redesign-archive .past-hero .band-name {
+    font-size: clamp(2rem, 9.2vw, 6.4rem);
+    letter-spacing: 0;
+}
+.redesign-archive .past-hero .tagline {
+    font-family: var(--poster-serif);
+    font-size: clamp(.8rem, 3.4vw, 2.25rem);
+    font-weight: 400;
+    margin-top: .55rem;
+}
+.redesign-archive .past-hero :is(.band-name, .tagline) { text-shadow: none; }
+:is(.redesign-home, .redesign-archive) :is(.btn, #mc-embedded-subscribe) {
+    color: #fff5eb;
+}
+.redesign-home #mc-embedded-subscribe-form #mce-EMAIL {
+    background: #f3dce7;
+}
+:is(.redesign-home, .redesign-archive) :focus-visible {
+    outline: 3px solid var(--poster-ink);
+    outline-offset: 4px;
+}
+.redesign-home .poster-tile:focus-visible {
+    outline-color: #fff5dd;
+    outline-offset: -4px;
+}
+.redesign-home .listen { padding-bottom: 3rem; }
 .redesign-home [id] { scroll-margin-top: 1rem; }
 .redesign-home .preview-video { width: min(100%, 24rem); height: auto; aspect-ratio: 9 / 16; }
 @media (max-width: 650px) {
@@ -122,17 +163,17 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     .poster-masthead { margin-bottom: .65rem; }
     .poster-wordmark, .poster-tagline { letter-spacing: 0; }
     .poster-grid {
-        /* Same tile palette as the tall poster reference; title stays above it. */
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: repeat(4, minmax(0, 1fr));
+        /* Four links first, then a three-column collage for the supporting art. */
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, .74fr)) repeat(2, minmax(0, 1fr));
         grid-template-areas:
-            "green sepia contact"
-            "merch slate band"
-            "charcoal slate pink"
-            "upcoming slate ochre";
-        aspect-ratio: .77;
+            "upcoming upcoming upcoming merch merch merch"
+            "band band band contact contact contact"
+            "green green sepia sepia pink pink"
+            "charcoal charcoal slate slate ochre ochre";
+        aspect-ratio: .96;
     }
     .poster-sepia { display: flex; }
-    a.poster-tile { font-size: clamp(.81rem, 4.65cqw, 1.65rem); }
-    .poster-portrait { width: 70%; height: 80%; }
+    a.poster-tile { font-size: clamp(1.15rem, 7cqw, 2.25rem); }
+    .poster-portrait { width: 70%; height: 58%; }
 }

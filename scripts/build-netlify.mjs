@@ -9,7 +9,6 @@ const files = [
   'index.html', 'past.html', 'styles.css', 'redesign.css',
   'aurora.js', 'sparkle-trail.js', 'filter-past-shows.js',
   'favicon.png', 'glitter.jpg', 'tungsten.otf', 'eras.ttf',
-  'assets/fonts/bodoni-moda-latin.woff2', 'assets/fonts/bodoni-moda-OFL.txt',
   'stage/index.html', 'stage/stage.css',
 ];
 fs.rmSync(output, { recursive: true, force: true });
