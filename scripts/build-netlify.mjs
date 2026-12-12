@@ -7,7 +7,7 @@ const output = path.join(root, 'dist');
 // Publish only web assets, never repository metadata or production-domain config.
 const files = [
   'index.html', 'past.html', 'styles.css', 'redesign.css',
-  'aurora.js', 'sparkle-trail.js', 'filter-past-shows.js',
+  'merch-carousel.js', 'aurora.js', 'sparkle-trail.js', 'filter-past-shows.js',
   'favicon.png', 'glitter.jpg', 'tungsten.otf', 'eras.ttf',
   'stage/index.html', 'stage/stage.css',
 ];

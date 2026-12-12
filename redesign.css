@@ -155,7 +155,6 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     outline-color: #fff5dd;
     outline-offset: -4px;
 }
-.redesign-home .listen { padding-bottom: 3rem; }
 .redesign-home [id] { scroll-margin-top: 1rem; }
 .redesign-home .preview-video { width: min(100%, 24rem); height: auto; aspect-ratio: 9 / 16; }
 @media (max-width: 650px) {
@@ -177,3 +176,120 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     a.poster-tile { font-size: clamp(.81rem, 4.65cqw, 1.65rem); }
     .poster-portrait { width: 70%; height: 80%; }
 }
+
+/* Repeat the square, dark frames from the poster outside the hero. */
+:is(.redesign-home, .redesign-archive) {
+    --frame: 3px solid var(--poster-ink);
+}
+:is(.redesign-home, .redesign-archive) :is(.booking-info, .past-shows-link, .shows-link, .btn) {
+    border: var(--frame);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+.redesign-home .shows:not(.past) :is(.show-item, .show-date),
+.redesign-home :is(.social-link, #mc-embedded-subscribe-form #mce-EMAIL, #mc-embedded-subscribe) {
+    border: var(--frame);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+.redesign-home .shows:not(.past) .show-date {
+    width: 6.65rem;
+    min-width: 6.65rem;
+    aspect-ratio: 1;
+    justify-content: center;
+    padding: .35rem;
+    line-height: 1.05;
+    gap: .35rem;
+}
+.redesign-home .social-links { gap: clamp(.5rem, 3vw, 1rem); }
+.redesign-home .social-link {
+    width: clamp(2.85rem, 13vw, 3.6rem);
+    height: auto;
+    aspect-ratio: 1;
+    background-color: #f3dce7;
+}
+.redesign-home .social-link:hover { background-color: #fff5eb; }
+
+/* Native horizontal scrolling works without JavaScript; buttons are an enhancement. */
+.merch-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(72%, 15rem);
+    align-items: stretch;
+    gap: .85rem;
+    list-style: none;
+    padding: .35rem .35rem .75rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: .35rem;
+    text-align: left;
+}
+.merch-track li { min-width: 0; scroll-snap-align: start; }
+.merch-product {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: var(--frame);
+    color: var(--poster-ink);
+    background: #efdae3;
+    text-decoration: none;
+}
+.merch-product:hover .merch-product-name { text-decoration: underline; }
+.merch-product-media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+    background: var(--merch-color, #b68da2);
+    border-bottom: var(--frame);
+}
+.merch-product-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    inset: 0;
+    background: #fff;
+}
+.merch-product-media span {
+    font: 1.75rem/1 var(--poster-serif);
+    color: var(--poster-ink);
+    width: 100%;
+    padding: .75rem;
+}
+.merch-product-name {
+    display: block;
+    font: 1.2rem/1.15 var(--poster-serif);
+    padding: .65rem .75rem .75rem;
+}
+.merch-carousel-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: .45rem;
+    padding: 0 .35rem .35rem;
+}
+.merch-carousel-controls[hidden] { display: none; }
+.merch-carousel-controls button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: var(--frame);
+    border-radius: 0;
+    background: #f3dce7;
+    color: var(--poster-ink);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+.merch-carousel-controls button:hover:not(:disabled) { background: #fff5eb; }
+.merch-carousel-controls button:disabled { opacity: .42; cursor: default; }
+@media (max-width: 370px) {
+    .redesign-home #mc-embedded-subscribe { padding-inline: .9rem; }
+}
+.merch-product-photo-letters { --merch-color: #ad788f; }
+.merch-product-vertical { --merch-color: #8292a4; }
+.merch-product-media img[hidden] { display: none; }
