@@ -313,3 +313,57 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
 .merch-product-photo-letters { --merch-color: #ad788f; }
 .merch-product-vertical { --merch-color: #8292a4; }
 .merch-product-media img[hidden] { display: none; }
+
+/* Keep dates and venues together in compact, balanced show rows. */
+.redesign-home .shows:not(.past) { white-space: normal; }
+.redesign-home .shows:not(.past) > .container { max-width: 680px; }
+.redesign-home .shows:not(.past) h2 { margin-bottom: 2rem; }
+.redesign-home .shows:not(.past) .shows-list { gap: .75rem; }
+.redesign-home .shows:not(.past) .show-item:not(.is-past) { display: grid; }
+.redesign-home .shows:not(.past) .show-item {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    gap: 1.25rem;
+    padding: 1.1rem 1.25rem;
+    border-width: 1px;
+    border-color: rgb(28 25 32 / .4);
+    text-align: left;
+}
+.redesign-home .shows:not(.past) .show-item:hover {
+    border-color: var(--poster-ink);
+}
+.redesign-home .shows:not(.past) .show-date {
+    width: 4.5rem;
+    min-width: 0;
+    padding: .5rem;
+    border: 0;
+    background: rgb(94 37 64 / .08);
+    gap: .25rem;
+}
+.redesign-home .shows:not(.past) .show-date .month { font-size: .85rem; }
+.redesign-home .shows:not(.past) .show-date .day { font-size: 2rem; font-weight: 700; }
+.redesign-home .shows:not(.past) .show-details { min-width: 0; text-align: left; }
+.redesign-home .shows:not(.past) .venue { line-height: 1.2; overflow-wrap: anywhere; }
+.redesign-home .shows:not(.past) .location { font-size: 1rem; }
+.redesign-home .shows:not(.past) .show-action { min-width: 0; }
+.redesign-home .shows:not(.past) .show-action .btn { min-width: 0; padding: .6rem 1rem; white-space: nowrap; }
+.redesign-home .shows:not(.past) .show-action-placeholder { display: none; }
+.redesign-home .shows:not(.past) .past-shows-link-container { margin-top: 1.5rem; text-align: center; }
+.redesign-home .shows:not(.past) .past-shows-link {
+    border: 0;
+    background: none;
+    padding: .5rem;
+}
+.redesign-home .shows:not(.past) .past-shows-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 768px) {
+    .redesign-home .shows:not(.past) .show-item {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        gap: .75rem 1rem;
+        padding: 1rem;
+    }
+    .redesign-home .shows:not(.past) .show-action {
+        grid-column: 2;
+        max-width: none;
+        justify-content: flex-start;
+    }
+    .redesign-home .shows:not(.past) .show-action .btn { width: auto; }
+}
