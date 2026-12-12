@@ -413,3 +413,14 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
         display: flex;
     }
 }
+
+/* Keep the closing bio close to booking and sized like supporting copy. */
+.redesign-home .booking { padding-bottom: 1rem; }
+.redesign-home .bio { padding: 1rem 0 1.75rem; }
+.redesign-home .bio .container { max-width: 44rem; }
+.redesign-home .bio .text {
+    font-size: 1rem;
+    line-height: 1.6;
+    white-space: normal;
+    margin: 0;
+}
