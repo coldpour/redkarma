@@ -3,6 +3,9 @@
 .redesign-archive {
     --poster-paper: #c594af;
     --poster-ink: #1c1920;
+    --glass-rust: #ac645c;
+    --glass-teal: #66a3a8;
+    --glass-purple: #81788e;
     --poster-serif: eras, Didot, "Bodoni MT", "Times New Roman", serif;
     --text-color-primary: var(--poster-ink);
     --text-color-secondary: #372331;
@@ -94,9 +97,9 @@ a.poster-tile span {
 a.poster-tile:hover span, a.poster-tile:focus-visible span { text-decoration: underline; text-underline-offset: .12em; }
 a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-offset: -4px; }
 .poster-upcoming { grid-area: upcoming; --tint: #8b8b71; /* --photo: url("..."); */ }
-.poster-merch { grid-area: merch; --tint: #ac645c; /* --photo: url("..."); */ }
-.poster-band { grid-area: band; --tint: #66a3a8; /* --photo: url("..."); */ }
-.poster-contact { grid-area: contact; --tint: #81788e; /* --photo: url("..."); */ }
+.poster-merch { grid-area: merch; --tint: var(--glass-rust); /* --photo: url("..."); */ }
+.poster-band { grid-area: band; --tint: var(--glass-teal); /* --photo: url("..."); */ }
+.poster-contact { grid-area: contact; --tint: var(--glass-purple); /* --photo: url("..."); */ }
 .poster-green { grid-area: green; --tint: #709381; /* --photo: url("..."); */ }
 .poster-sepia { display: none; grid-area: sepia; --tint: #9a8868; /* --photo: url("..."); */ }
 .poster-slate { grid-area: slate; --tint: #47546a; /* --photo: url("..."); */ }
@@ -324,8 +327,7 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     grid-template-columns: 4.5rem minmax(0, 1fr) auto;
     gap: 1.25rem;
     padding: 1.1rem 1.25rem;
-    border-width: 1px;
-    border-color: rgb(28 25 32 / .4);
+    border: var(--frame);
     text-align: left;
 }
 .redesign-home .shows:not(.past) .show-item:hover {
@@ -334,13 +336,22 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
 .redesign-home .shows:not(.past) .show-date {
     width: 4.5rem;
     min-width: 0;
-    padding: .5rem;
-    border: 0;
-    background: rgb(94 37 64 / .08);
-    gap: .25rem;
+    padding: .35rem;
+    border: var(--frame);
+    background: var(--glass-rust);
+    font-family: var(--poster-serif);
+    gap: .15rem;
 }
-.redesign-home .shows:not(.past) .show-date .month { font-size: .85rem; }
-.redesign-home .shows:not(.past) .show-date .day { font-size: 2rem; font-weight: 700; }
+.redesign-home .shows:not(.past) .show-item:nth-child(3n + 2 of .show-item:not(.is-past)) .show-date { background: var(--glass-teal); }
+.redesign-home .shows:not(.past) .show-item:nth-child(3n of .show-item:not(.is-past)) .show-date { background: var(--glass-purple); }
+.redesign-home .shows:not(.past) .show-date :is(.month, .day) {
+    color: #fff;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+.redesign-home .shows:not(.past) .show-date .month { font-size: 1rem; }
+.redesign-home .shows:not(.past) .show-date .day { font-size: 2.3rem; }
 .redesign-home .shows:not(.past) .show-details { min-width: 0; text-align: left; }
 .redesign-home .shows:not(.past) .venue { line-height: 1.2; overflow-wrap: anywhere; }
 .redesign-home .shows:not(.past) .location { font-size: 1rem; }
