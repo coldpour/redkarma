@@ -189,6 +189,12 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     .poster-portrait { width: 70%; height: 80%; }
 }
 
+/* Use the available width on short landscape screens while keeping the title compact. */
+@media (min-width: 651px) and (max-height: 500px) and (orientation: landscape) {
+    .poster-sheet { width: min(calc(100% - 2rem), 74rem); }
+    .poster-masthead { width: min(88%, 38rem); margin-inline: auto; }
+}
+
 /* Repeat the square, dark frames from the poster outside the hero. */
 :is(.redesign-home, .redesign-archive) {
     --frame: 3px solid var(--poster-ink);
