@@ -168,21 +168,21 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
 }
 .redesign-home [id] { scroll-margin-top: 1rem; }
 @media (max-width: 650px) {
-    .poster-sheet { width: min(88%, 35rem); }
-    .poster-masthead { margin-bottom: .65rem; }
+    .poster-sheet { width: 100%; }
+    .poster-masthead { width: min(88%, 35rem); margin: 0 auto .65rem; }
     .poster-wordmark, .poster-tagline { letter-spacing: 0; }
     .poster-grid {
-        /* Keep the tall illustrated collage; Upcoming trades places with the green tile. */
+        /* Three full-width rows; the video spans the lower two center cells. */
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-rows: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(3, minmax(0, 1fr));
         grid-template-areas:
             "upcoming sepia contact"
             "merch slate band"
-            "charcoal slate pink"
-            "green slate ochre";
-        aspect-ratio: .77;
+            "charcoal slate pink";
+        aspect-ratio: 1.03;
     }
     .poster-sepia { display: flex; }
+    .poster-green, .poster-ochre { display: none; }
     a.poster-tile { font-size: clamp(.81rem, 4.65cqw, 1.65rem); }
     .poster-portrait { width: 70%; height: 80%; }
 }
