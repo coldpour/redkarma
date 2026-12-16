@@ -402,9 +402,6 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     min-height: 44px;
     width: auto;
     padding: .4rem .8rem;
-    font-size: .8rem;
-    line-height: 1.2;
-    letter-spacing: .06em;
     white-space: nowrap;
 }
 .redesign-home .shows:not(.past) .past-shows-link-container {
@@ -421,22 +418,27 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
 .redesign-archive .booking-navigation .booking-info { display: block; }
 .redesign-archive .booking.past .other-shows-link-container { text-align: left; }
 :is(.redesign-home, .redesign-archive) :is(.btn, .page-nav-link, #mc-embedded-subscribe) {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: var(--button-font-size, .8rem);
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.2;
+    letter-spacing: .06em;
     text-transform: none;
 }
 :is(.redesign-home, .redesign-archive) .page-nav-link {
+    --button-font-size: .75rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: .5rem;
-    min-width: 11rem;
+    min-width: 9rem;
     min-height: 44px;
     padding: .6rem 1rem;
     border: var(--frame);
     border-radius: 0;
     color: var(--poster-ink);
     background: transparent;
-    font-size: 1.05rem;
-    font-weight: 600;
     text-decoration: none;
     white-space: normal;
     transition: background-color .2s ease;
