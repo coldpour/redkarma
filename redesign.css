@@ -342,7 +342,7 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
 .redesign-home .shows:not(.past) .shows-list { gap: .75rem; }
 .redesign-home .shows:not(.past) .show-item:not(.is-past) { display: grid; }
 .redesign-home .shows:not(.past) .show-item {
-    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
     gap: 1.25rem;
     padding: 1.1rem 1.25rem;
     border: var(--frame);
@@ -373,9 +373,26 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
 .redesign-home .shows:not(.past) .show-details { min-width: 0; text-align: left; }
 .redesign-home .shows:not(.past) .venue { line-height: 1.2; overflow-wrap: anywhere; }
 .redesign-home .shows:not(.past) .location { font-size: 1rem; }
-.redesign-home .shows:not(.past) .show-action { min-width: 0; }
-.redesign-home .shows:not(.past) .show-action .btn { min-width: 0; padding: .6rem 1rem; white-space: nowrap; }
-.redesign-home .shows:not(.past) .show-action-placeholder { display: none; }
+.redesign-home .shows:not(.past) .show-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: .65rem;
+}
+.redesign-home .shows:not(.past) .show-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    min-height: 44px;
+    margin-block: -.5rem;
+    color: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.redesign-home .shows:not(.past) .show-link:hover { color: rgb(var(--primary-color-rgb)); }
 .redesign-home .shows:not(.past) .past-shows-link-container { margin-top: 1.5rem; text-align: center; }
 .redesign-home .shows:not(.past) .past-shows-link {
     border: 0;
@@ -389,12 +406,6 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
         gap: .75rem 1rem;
         padding: 1rem;
     }
-    .redesign-home .shows:not(.past) .show-action {
-        grid-column: 2;
-        max-width: none;
-        justify-content: flex-start;
-    }
-    .redesign-home .shows:not(.past) .show-action .btn { width: auto; }
 }
 
 /* On desktop, give the show dates the same horizontal presence as the poster. */
@@ -413,7 +424,7 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     }
     .redesign-home .shows:not(.past) .show-item {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto 1fr auto;
+        grid-template-rows: auto 1fr;
         align-content: start;
         justify-items: center;
         gap: 1rem;
@@ -421,16 +432,7 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
         text-align: center;
     }
     .redesign-home .shows:not(.past) .show-details { text-align: center; }
-    .redesign-home .shows:not(.past) .show-action {
-        align-self: end;
-        justify-content: center;
-        width: 100%;
-        min-height: 3.25rem;
-    }
-    /* Reserve matching footers only while a visible show has a CTA. */
-    .redesign-home .shows:not(.past) .shows-list:has(.show-item:not(.is-past) .show-action:not(.show-action-placeholder)) .show-action-placeholder {
-        display: flex;
-    }
+    .redesign-home .shows:not(.past) .show-meta { justify-content: center; }
 }
 
 /* Keep the closing bio close to booking, with more presence on desktop. */
