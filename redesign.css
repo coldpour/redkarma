@@ -1,4 +1,4 @@
-/* Homepage only. Cloudinary URLs belong in the slots below, not in the repo. */
+/* Shared poster palette and Cloudinary delivery crops. Original photos stay in Cloudinary. */
 .redesign-home,
 .redesign-archive {
     --poster-paper: #c594af;
@@ -16,7 +16,13 @@
     color: var(--poster-ink);
 }
 .rk-poster {
-    --portrait: none; /* url("https://res.cloudinary.com/...") for the transparent cutout */
+    /* Individual source crops normalize head size; edit x/y/w/h to reframe later. */
+    --photo-holly: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_55,y_15,w_400,h_400/c_fill,w_640,h_640/q_auto,f_auto/v1797393788/Holly_-_RedKarma_KirkStauffer_TulalipCasino_30Jan2026_0365_hqyubr.jpg");
+    --photo-eric: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_130,y_15,w_420,h_420/c_fill,w_640,h_640/q_auto,f_auto/v1797393787/E_R_RedKarma_KirkStauffer_TulalipCasino_30Jan2026_0396_wmflzr.jpg");
+    --photo-mike: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_500,y_125,w_380,h_380/c_fill,w_640,h_640/q_auto,f_auto/v1797393787/Mike_-_RedKarma_KirkStauffer_TulalipCasino_30Jan2026_0482_myzyav.jpg");
+    --photo-andrew: none; /* Add Andrew's delivery URL when his photo is available. */
+    --photo-ireland: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_200,y_0,w_1100,h_1100/c_fill,w_640,h_640/q_auto,f_auto/v1771175857/IMG_7624-Edit-Edit_copy_numx5n.jpg");
+    --photo-ireland-alt: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_90,y_0,w_1100,h_1100/c_fill,w_640,h_640/q_auto,f_auto/v1771175857/IMG_7624-Edit-Edit_copy_numx5n.jpg");
     padding: clamp(1.8rem, 5.4vw, 5.3rem) 0 clamp(2.3rem, 7.2vw, 7rem);
     color: var(--poster-ink);
     background: var(--poster-paper);
@@ -67,6 +73,7 @@
     --photo: none;
     --position: center;
     position: relative;
+    isolation: isolate;
     display: flex;
     min-width: 0;
     min-height: 0;
@@ -79,6 +86,10 @@
     position: absolute;
     inset: 0;
     background: var(--photo) var(--position) / cover no-repeat;
+    filter: grayscale(1) contrast(1.05);
+    mix-blend-mode: luminosity;
+    opacity: .85;
+    pointer-events: none;
 }
 a.poster-tile {
     color: #fff5dd;
@@ -96,11 +107,11 @@ a.poster-tile span {
 }
 a.poster-tile:hover span, a.poster-tile:focus-visible span { text-decoration: underline; text-underline-offset: .12em; }
 a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-offset: -4px; }
-.poster-upcoming { grid-area: upcoming; --tint: #8b8b71; /* --photo: url("..."); */ }
-.poster-merch { grid-area: merch; --tint: var(--glass-rust); /* --photo: url("..."); */ }
-.poster-band { grid-area: band; --tint: var(--glass-teal); /* --photo: url("..."); */ }
-.poster-contact { grid-area: contact; --tint: var(--glass-purple); /* --photo: url("..."); */ }
-.poster-green { grid-area: green; --tint: #709381; /* --photo: url("..."); */ }
+.poster-upcoming { grid-area: upcoming; --tint: #8b8b71; --photo: var(--photo-holly); }
+.poster-merch { grid-area: merch; --tint: var(--glass-rust); --photo: var(--photo-eric); }
+.poster-band { grid-area: band; --tint: var(--glass-teal); --photo: var(--photo-andrew); }
+.poster-contact { grid-area: contact; --tint: var(--glass-purple); --photo: var(--photo-mike); }
+.poster-green { grid-area: green; --tint: #709381; --photo: var(--photo-ireland); }
 .poster-sepia { display: none; grid-area: sepia; --tint: #9a8868; /* --photo: url("..."); */ }
 .poster-slate { grid-area: slate; --tint: #47546a; /* --photo: url("..."); */ }
 .poster-slate::before { display: none; }
@@ -114,9 +125,9 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     border: 0;
     border-radius: 0;
 }
-.poster-charcoal { grid-area: charcoal; --tint: #56594e; /* --photo: url("..."); */ }
-.poster-pink { grid-area: pink; --tint: #a86e87; /* --photo: url("..."); */ }
-.poster-ochre { grid-area: ochre; --tint: #807451; /* --photo: url("..."); */ }
+.poster-charcoal { grid-area: charcoal; --tint: #56594e; --photo: var(--photo-eric); }
+.poster-pink { grid-area: pink; --tint: #a86e87; --photo: var(--photo-holly); }
+.poster-ochre { grid-area: ochre; --tint: #807451; --photo: var(--photo-ireland-alt); }
 .poster-portrait {
     position: absolute;
     z-index: 2;

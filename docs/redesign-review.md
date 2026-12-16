@@ -34,12 +34,16 @@ The Netlify copy sends `X-Robots-Tag: noindex, nofollow` to discourage indexing.
 - Dusty pink paper, a tall high-contrast serif masthead above the grid, and tight black seams.
 - Desktop uses a five-column, two-row collage; the four links are in the top row.
 - The dusty pink background continues to the footer. The site’s existing display serif (`eras.ttf`, ARB 08 Extreme Roman) is used for headings on the homepage and show archive.
-- The phone layout keeps the tall three-column collage and its blue center block. Upcoming is at the upper left; the other links stay in their original cells.
+- The phone layout uses two rows and three columns, with the playlist spanning the center. Upcoming and Merch are on the left; Contact and The Band are on the right.
 
-### Add the Cloudinary artwork
+### Cloudinary portraits and crop adjustments
 
-No reference photos, placeholder photos, or cutouts are checked in. The color blocks display until artwork is available. The design expects one crop per tile and a transparent PNG or WebP for the center cutout.
+Portraits are delivered directly from Cloudinary; original image files are not checked in. In `redesign.css`, the `.rk-poster` variables `--photo-holly`, `--photo-eric`, `--photo-mike`, `--photo-ireland`, and `--photo-ireland-alt` hold each delivery URL. The two Ireland tiles use different crops of the supplied photo.
 
-In `redesign.css`, replace `--portrait: none` with `url("https://res.cloudinary.com/…")`. For each tile rule, replace its commented `--photo` slot with the corresponding Cloudinary delivery URL. Tile names map to the colors in the collage. The sepia slot appears only on phones. Set `--position` on a tile to adjust its crop without changing the layout. Use approved, web-sized images (and a transparent center cutout with no pink rectangle behind it).
+The source-pixel `c_crop,g_north_west,x_...,y_...,w_...,h_...` settings normalize apparent head size. Adjust x/y to move the crop; adjust w/h together to zoom. Cloudinary then delivers an optimized 640px square with `c_fill,w_640,h_640/q_auto,f_auto`. Originals remain available for later adjustments. Tile-level `--position` can make smaller layout adjustments.
 
-Keep the previous show, ticket, merch, mailing list, booking, and stage destinations. The old hero reel is available on demand in The Band section.
+The photos are desaturated and blended with each tile's existing color in CSS. Color blocks remain visible while images load or if loading fails. Link labels stay above the images with their dark gradient.
+
+Mobile keeps Ireland's playlist in the center, with Holly (Upcoming), Eric (Merch), Mike (Contact), and a colored tile reserved for Andrew (The Band). Set `--photo-andrew` when his photo is available. Desktop adds two Ireland crops in the bottom row, with additional Holly and Eric portraits. The center video stays in its existing position; no cutout overlays it.
+
+Keep the previous show, ticket, merch, mailing list, booking, and stage destinations.
