@@ -138,7 +138,17 @@ function injectShows(filePath, showsHtml) {
 
 const showsText = fs.readFileSync(SHOWS_PATH, 'utf8');
 const shows = parseShows(showsText);
-const showsAsc = [...shows].sort((a, b) => a.date.localeCompare(b.date));
+// Use the band's calendar day even when the build server runs in UTC.
+// Keep today's shows visible, matching the browser's date-only fallback.
+const today = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Los_Angeles',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(new Date());
+const showsAsc = shows
+  .filter((show) => show.date >= today)
+  .sort((a, b) => a.date.localeCompare(b.date));
 const showsDesc = [...shows].sort((a, b) => b.date.localeCompare(a.date));
 const indent = '            ';
 const indexHtml = showsAsc.map((show) => renderShow(show, indent, true)).join('\n\n');
@@ -147,4 +157,4 @@ const showsHtml = renderPastShows(showsDesc, indent);
 injectShows(INDEX_PATH, indexHtml);
 injectShows(PAST_SHOWS_PATH, showsHtml);
 
-console.log(`Built ${shows.length} shows into index.html and past.html`);
+console.log(`Built ${showsAsc.length} upcoming shows into index.html and ${shows.length} shows into past.html`);
