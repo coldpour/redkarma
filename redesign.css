@@ -3,6 +3,11 @@
 .redesign-archive {
     --poster-paper: #c594af;
     --poster-ink: #1c1920;
+    --glass-olive: #8b8b71;
+    --glass-green: #709381;
+    --glass-charcoal: #56594e;
+    --glass-pink: #a86e87;
+    --glass-ochre: #807451;
     --glass-rust: #ac645c;
     --glass-teal: #66a3a8;
     --glass-purple: #81788e;
@@ -109,11 +114,11 @@ a.poster-tile span {
 }
 a.poster-tile:hover span, a.poster-tile:focus-visible span { text-decoration: underline; text-underline-offset: .12em; }
 a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-offset: -4px; }
-.poster-upcoming { grid-area: upcoming; --tint: #8b8b71; --photo: var(--photo-holly); }
+.poster-upcoming { grid-area: upcoming; --tint: var(--glass-olive); --photo: var(--photo-holly); }
 .poster-merch { grid-area: merch; --tint: var(--glass-rust); --photo: var(--photo-eric); }
 .poster-band { grid-area: band; --tint: var(--glass-teal); --photo: var(--photo-andrew); }
 .poster-contact { grid-area: contact; --tint: var(--glass-purple); --photo: var(--photo-mike); }
-.poster-green { grid-area: green; --tint: #709381; --photo: var(--photo-ireland); }
+.poster-green { grid-area: green; --tint: var(--glass-green); --photo: var(--photo-ireland); }
 .poster-sepia { display: none; grid-area: sepia; --tint: #9a8868; /* --photo: url("..."); */ }
 .poster-slate { grid-area: slate; --tint: #47546a; /* --photo: url("..."); */ }
 .poster-slate::before { display: none; }
@@ -127,9 +132,9 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     border: 0;
     border-radius: 0;
 }
-.poster-charcoal { grid-area: charcoal; --tint: #56594e; --photo: var(--photo-ireland-2); }
-.poster-pink { grid-area: pink; --tint: #a86e87; --photo: var(--photo-ireland-3); }
-.poster-ochre { grid-area: ochre; --tint: #807451; --photo: var(--photo-ireland-4); }
+.poster-charcoal { grid-area: charcoal; --tint: var(--glass-charcoal); --photo: var(--photo-ireland-2); }
+.poster-pink { grid-area: pink; --tint: var(--glass-pink); --photo: var(--photo-ireland-3); }
+.poster-ochre { grid-area: ochre; --tint: var(--glass-ochre); --photo: var(--photo-ireland-4); }
 .poster-portrait {
     position: absolute;
     z-index: 2;
@@ -155,19 +160,26 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
 .redesign-archive .past-hero {
     background: transparent;
 }
-.redesign-archive .past-hero .title { padding: 2.3rem 1rem 1.2rem; white-space: normal; }
+.redesign-archive .past-hero {
+    padding: clamp(1.8rem, 5.4vw, 5.3rem) 0 0;
+    color: var(--poster-ink);
+}
 .redesign-archive .past .show-details { min-width: 0; overflow-wrap: anywhere; }
-.redesign-archive .past-hero .band-name {
-    font-size: clamp(2rem, 9.2vw, 6.4rem);
-    letter-spacing: 0;
+/* Count only visible show rows, skipping year headings and upcoming dates. */
+.redesign-archive .past .show-item { --date-tint: var(--glass-olive); }
+.redesign-archive .past .show-item:nth-child(8n + 2 of .show-item:not(.is-future)) { --date-tint: var(--glass-rust); }
+.redesign-archive .past .show-item:nth-child(8n + 3 of .show-item:not(.is-future)) { --date-tint: var(--glass-teal); }
+.redesign-archive .past .show-item:nth-child(8n + 4 of .show-item:not(.is-future)) { --date-tint: var(--glass-purple); }
+.redesign-archive .past .show-item:nth-child(8n + 5 of .show-item:not(.is-future)) { --date-tint: var(--glass-green); }
+.redesign-archive .past .show-item:nth-child(8n + 6 of .show-item:not(.is-future)) { --date-tint: var(--glass-charcoal); }
+.redesign-archive .past .show-item:nth-child(8n + 7 of .show-item:not(.is-future)) { --date-tint: var(--glass-pink); }
+.redesign-archive .past .show-item:nth-child(8n + 8 of .show-item:not(.is-future)) { --date-tint: var(--glass-ochre); }
+.redesign-archive .past .show-date .day {
+    color: color-mix(in srgb, var(--date-tint) 45%, var(--poster-ink));
 }
-.redesign-archive .past-hero .tagline {
-    font-family: var(--poster-serif);
-    font-size: clamp(.8rem, 3.4vw, 2.25rem);
-    font-weight: 400;
-    margin-top: .55rem;
+.redesign-archive .past .show-date .month {
+    color: color-mix(in srgb, var(--date-tint) 20%, var(--poster-ink));
 }
-.redesign-archive .past-hero :is(.band-name, .tagline) { text-shadow: none; }
 :is(.redesign-home, .redesign-archive) :is(.btn, #mc-embedded-subscribe) {
     color: #fff5eb;
 }
