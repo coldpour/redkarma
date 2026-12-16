@@ -479,6 +479,7 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
         text-align: center;
     }
     .redesign-home .shows:not(.past) .show-details { text-align: center; }
+    .redesign-home .shows:not(.past) .show-action { justify-content: center; }
 }
 
 /* Keep the closing bio close to booking, with more presence on desktop. */
