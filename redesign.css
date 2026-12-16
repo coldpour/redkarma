@@ -411,7 +411,18 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     margin-top: 1.5rem;
     text-align: right;
 }
+.redesign-archive .booking-navigation {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    white-space: normal;
+}
+.redesign-archive .booking-navigation > .card,
+.redesign-archive .booking-navigation .booking-info { display: block; }
 .redesign-archive .booking.past .other-shows-link-container { text-align: left; }
+:is(.redesign-home, .redesign-archive) :is(.btn, .page-nav-link, #mc-embedded-subscribe) {
+    text-transform: none;
+}
 :is(.redesign-home, .redesign-archive) .page-nav-link {
     display: inline-flex;
     align-items: center;
