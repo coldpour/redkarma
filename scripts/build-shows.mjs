@@ -82,12 +82,10 @@ function renderShow(show, indent, includeLink) {
   const monthLabel = MONTHS[show.month - 1];
   const dayLabel = String(show.day);
   const ctaLabel = show.cta === 'details' ? 'Details' : 'Get Tickets';
-  const showLink = includeLink && show.link
-    ? ` <a class="show-link" href="${escapeHtml(show.link)}" aria-label="${escapeHtml(`${ctaLabel} for ${show.venue} on ${monthLabel} ${dayLabel}, ${show.year}`)}">${ctaLabel} <span aria-hidden="true">↗</span></a>`
+  const ctaClass = show.cta === 'details' ? 'btn-details' : 'btn-tickets';
+  const showAction = includeLink && show.link
+    ? `${indent}    <div class="show-action"><a class="btn ${ctaClass}" href="${escapeHtml(show.link)}" aria-label="${escapeHtml(`${ctaLabel} for ${show.venue} on ${monthLabel} ${dayLabel}, ${show.year}`)}">${ctaLabel}</a></div>`
     : '';
-  const locationHtml = includeLink
-    ? `${indent}        <p class="location show-meta"><span>${escapeHtml(show.location)}</span>${showLink}</p>`
-    : `${indent}        <p class="location">${escapeHtml(show.location)}</p>`;
 
   return [
     `${indent}<div class="show-item" data-date="${show.date}">`,
@@ -97,8 +95,9 @@ function renderShow(show, indent, includeLink) {
     `${indent}    </div>`,
     `${indent}    <div class="show-details">`,
     `${indent}        <h3 class="venue">${escapeHtml(show.venue)}</h3>`,
-    locationHtml,
+    `${indent}        <p class="location">${escapeHtml(show.location)}</p>`,
     `${indent}    </div>`,
+    showAction || null,
     `${indent}</div>`,
   ]
     .filter(Boolean)
