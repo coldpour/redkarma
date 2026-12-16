@@ -20,9 +20,11 @@
     --photo-holly: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_55,y_15,w_400,h_400/c_fill,w_640,h_640/q_auto,f_auto/v1797393788/Holly_-_RedKarma_KirkStauffer_TulalipCasino_30Jan2026_0365_hqyubr.jpg");
     --photo-eric: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_130,y_15,w_420,h_420/c_fill,w_640,h_640/q_auto,f_auto/v1797393787/E_R_RedKarma_KirkStauffer_TulalipCasino_30Jan2026_0396_wmflzr.jpg");
     --photo-mike: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_500,y_125,w_380,h_380/c_fill,w_640,h_640/q_auto,f_auto/v1797393787/Mike_-_RedKarma_KirkStauffer_TulalipCasino_30Jan2026_0482_myzyav.jpg");
-    --photo-andrew: none; /* Add Andrew's delivery URL when his photo is available. */
+    --photo-andrew: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_130,y_20,w_1800,h_1800/c_fill,w_640,h_640/q_auto,f_auto/v1797396004/andrew_IMG_0091_crop_rlwmu9.png");
     --photo-ireland: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_200,y_0,w_1100,h_1100/c_fill,w_640,h_640/q_auto,f_auto/v1771175857/IMG_7624-Edit-Edit_copy_numx5n.jpg");
-    --photo-ireland-alt: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_90,y_0,w_1100,h_1100/c_fill,w_640,h_640/q_auto,f_auto/v1771175857/IMG_7624-Edit-Edit_copy_numx5n.jpg");
+    --photo-ireland-2: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_100,y_100,w_1400,h_1400/c_fill,w_640,h_640/q_auto,f_auto/v1797396252/Copy_of_082324_RedKarma_047_od7ipz.png");
+    --photo-ireland-3: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_190,y_50,w_1400,h_1400/c_fill,w_640,h_640/q_auto,f_auto/v1797395253/Copy_of_R52_5339_DxO_djd9n5.jpg");
+    --photo-ireland-4: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_100,y_0,w_1400,h_1400/c_fill,w_640,h_640/q_auto,f_auto/v1797395183/Copy_of_R52_5195_g7djue.jpg");
     padding: clamp(1.8rem, 5.4vw, 5.3rem) 0 clamp(2.3rem, 7.2vw, 7rem);
     color: var(--poster-ink);
     background: var(--poster-paper);
@@ -125,9 +127,9 @@ a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-of
     border: 0;
     border-radius: 0;
 }
-.poster-charcoal { grid-area: charcoal; --tint: #56594e; --photo: var(--photo-eric); }
-.poster-pink { grid-area: pink; --tint: #a86e87; --photo: var(--photo-holly); }
-.poster-ochre { grid-area: ochre; --tint: #807451; --photo: var(--photo-ireland-alt); }
+.poster-charcoal { grid-area: charcoal; --tint: #56594e; --photo: var(--photo-ireland-2); }
+.poster-pink { grid-area: pink; --tint: #a86e87; --photo: var(--photo-ireland-3); }
+.poster-ochre { grid-area: ochre; --tint: #807451; --photo: var(--photo-ireland-4); }
 .poster-portrait {
     position: absolute;
     z-index: 2;
