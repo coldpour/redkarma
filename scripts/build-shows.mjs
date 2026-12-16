@@ -83,13 +83,9 @@ function renderShow(show, indent, includeLink) {
   const dayLabel = String(show.day);
   const ctaLabel = show.cta === 'details' ? 'Details' : 'Get Tickets';
   const ctaClass = show.cta === 'details' ? 'btn-details' : 'btn-tickets';
-  let showAction = '';
-
-  if (includeLink && show.link) {
-    showAction = `\n${indent}    <div class="show-action">\n${indent}        <a href="${escapeHtml(show.link)}" class="btn ${ctaClass}">${ctaLabel}</a>\n${indent}    </div>`;
-  } else if (includeLink) {
-    showAction = `\n${indent}    <div class="show-action show-action-placeholder" aria-hidden="true"></div>`;
-  }
+  const showAction = includeLink && show.link
+    ? `${indent}    <div class="show-action"><a class="btn ${ctaClass}" href="${escapeHtml(show.link)}" aria-label="${escapeHtml(`${ctaLabel} for ${show.venue} on ${monthLabel} ${dayLabel}, ${show.year}`)}">${ctaLabel}</a></div>`
+    : '';
 
   return [
     `${indent}<div class="show-item" data-date="${show.date}">`,
@@ -101,7 +97,7 @@ function renderShow(show, indent, includeLink) {
     `${indent}        <h3 class="venue">${escapeHtml(show.venue)}</h3>`,
     `${indent}        <p class="location">${escapeHtml(show.location)}</p>`,
     `${indent}    </div>`,
-    showAction ? showAction : null,
+    showAction || null,
     `${indent}</div>`,
   ]
     .filter(Boolean)
@@ -142,7 +138,17 @@ function injectShows(filePath, showsHtml) {
 
 const showsText = fs.readFileSync(SHOWS_PATH, 'utf8');
 const shows = parseShows(showsText);
-const showsAsc = [...shows].sort((a, b) => a.date.localeCompare(b.date));
+// Use the band's calendar day even when the build server runs in UTC.
+// Keep today's shows visible, matching the browser's date-only fallback.
+const today = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Los_Angeles',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(new Date());
+const showsAsc = shows
+  .filter((show) => show.date >= today)
+  .sort((a, b) => a.date.localeCompare(b.date));
 const showsDesc = [...shows].sort((a, b) => b.date.localeCompare(a.date));
 const indent = '            ';
 const indexHtml = showsAsc.map((show) => renderShow(show, indent, true)).join('\n\n');
@@ -151,4 +157,4 @@ const showsHtml = renderPastShows(showsDesc, indent);
 injectShows(INDEX_PATH, indexHtml);
 injectShows(PAST_SHOWS_PATH, showsHtml);
 
-console.log(`Built ${shows.length} shows into index.html and past.html`);
+console.log(`Built ${showsAsc.length} upcoming shows into index.html and ${shows.length} shows into past.html`);

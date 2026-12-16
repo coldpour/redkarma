@@ -1,0 +1,509 @@
+/* Shared poster palette and Cloudinary delivery crops. Original photos stay in Cloudinary. */
+.redesign-home,
+.redesign-archive {
+    --poster-paper: #c594af;
+    --poster-ink: #1c1920;
+    --glass-olive: #8b8b71;
+    --glass-green: #709381;
+    --glass-charcoal: #56594e;
+    --glass-pink: #a86e87;
+    --glass-ochre: #807451;
+    --glass-rust: #ac645c;
+    --glass-teal: #66a3a8;
+    --glass-purple: #81788e;
+    --poster-serif: eras, Didot, "Bodoni MT", "Times New Roman", serif;
+    --text-color-primary: var(--poster-ink);
+    --text-color-secondary: #372331;
+    --text-color-tertiary: #4f2d43;
+    --primary-color-rgb: 94, 37, 64;
+    --primary-color-hover-rgb: 71, 24, 49;
+    background: var(--poster-paper);
+    color: var(--poster-ink);
+}
+.rk-poster {
+    /* Individual source crops normalize head size; edit x/y/w/h to reframe later. */
+    --photo-holly: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_55,y_15,w_400,h_400/c_fill,w_640,h_640/q_auto,f_auto/v1797393788/Holly_-_RedKarma_KirkStauffer_TulalipCasino_30Jan2026_0365_hqyubr.jpg");
+    --photo-eric: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_130,y_15,w_420,h_420/c_fill,w_640,h_640/q_auto,f_auto/v1797393787/E_R_RedKarma_KirkStauffer_TulalipCasino_30Jan2026_0396_wmflzr.jpg");
+    --photo-mike: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_500,y_125,w_380,h_380/c_fill,w_640,h_640/q_auto,f_auto/v1797393787/Mike_-_RedKarma_KirkStauffer_TulalipCasino_30Jan2026_0482_myzyav.jpg");
+    --photo-andrew: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_130,y_20,w_1800,h_1800/c_fill,w_640,h_640/q_auto,f_auto/v1797396004/andrew_IMG_0091_crop_rlwmu9.png");
+    --photo-ireland: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_200,y_0,w_1100,h_1100/c_fill,w_640,h_640/q_auto,f_auto/v1771175857/IMG_7624-Edit-Edit_copy_numx5n.jpg");
+    --photo-ireland-2: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_100,y_100,w_1400,h_1400/c_fill,w_640,h_640/q_auto,f_auto/v1797396252/Copy_of_082324_RedKarma_047_od7ipz.png");
+    --photo-ireland-3: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_190,y_50,w_1400,h_1400/c_fill,w_640,h_640/q_auto,f_auto/v1797395253/Copy_of_R52_5339_DxO_djd9n5.jpg");
+    --photo-ireland-4: url("https://res.cloudinary.com/dtyfbjgve/image/upload/c_crop,g_north_west,x_100,y_0,w_1400,h_1400/c_fill,w_640,h_640/q_auto,f_auto/v1797395183/Copy_of_R52_5195_g7djue.jpg");
+    padding: clamp(1.8rem, 5.4vw, 5.3rem) 0 clamp(2.3rem, 7.2vw, 7rem);
+    color: var(--poster-ink);
+    background: var(--poster-paper);
+}
+.poster-sheet { width: min(71%, 74rem); margin-inline: auto; container-type: inline-size; }
+.poster-masthead { margin-bottom: clamp(.65rem, 1.45vw, 1.45rem); }
+.poster-type { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
+.poster-wordmark, .poster-tagline {
+    font-family: var(--poster-serif);
+    font-weight: 400;
+}
+.poster-wordmark { font-size: 203px; }
+.poster-tagline { font-size: 78px; }
+.poster-sr, .poster-skip:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.poster-skip:focus {
+    position: absolute;
+    z-index: 5;
+    top: .8rem;
+    left: .8rem;
+    padding: .6rem .85rem;
+    color: #161219;
+    background: #fff7e3;
+}
+.poster-grid {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "upcoming merch slate band contact"
+        "green charcoal slate pink ochre";
+    aspect-ratio: 2.55;
+    gap: 2px;
+    background: var(--poster-ink);
+    border: clamp(3px, .45vw, 7px) solid var(--poster-ink);
+}
+.poster-tile {
+    --photo: none;
+    --position: center;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    align-items: flex-end;
+    justify-content: center;
+    background-color: var(--tint);
+}
+.poster-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--photo) var(--position) / cover no-repeat;
+    filter: grayscale(1) contrast(1.05);
+    mix-blend-mode: luminosity;
+    opacity: .85;
+    pointer-events: none;
+}
+a.poster-tile {
+    color: #fff5dd;
+    text-decoration: none;
+    font: 400 clamp(.82rem, 3.25cqw, 2.55rem)/.95 var(--poster-serif);
+    text-transform: uppercase;
+}
+a.poster-tile span {
+    z-index: 3;
+    width: 100%;
+    padding: 1.04em .05em .18em;
+    white-space: nowrap;
+    background: linear-gradient(transparent, rgb(18 14 20 / .75));
+    text-shadow: 0 1px 2px #1a1219;
+}
+a.poster-tile:hover span, a.poster-tile:focus-visible span { text-decoration: underline; text-underline-offset: .12em; }
+a.poster-tile:focus-visible { z-index: 4; outline: 3px solid #fff5dd; outline-offset: -4px; }
+.poster-upcoming { grid-area: upcoming; --tint: var(--glass-olive); --photo: var(--photo-holly); }
+.poster-merch { grid-area: merch; --tint: var(--glass-rust); --photo: var(--photo-eric); }
+.poster-band { grid-area: band; --tint: var(--glass-teal); --photo: var(--photo-andrew); }
+.poster-contact { grid-area: contact; --tint: var(--glass-purple); --photo: var(--photo-mike); }
+.poster-green { grid-area: green; --tint: var(--glass-green); --photo: var(--photo-ireland); }
+.poster-sepia { display: none; grid-area: sepia; --tint: #9a8868; /* --photo: url("..."); */ }
+.poster-slate { grid-area: slate; --tint: #47546a; /* --photo: url("..."); */ }
+.poster-slate::before { display: none; }
+.poster-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+.poster-charcoal { grid-area: charcoal; --tint: var(--glass-charcoal); --photo: var(--photo-ireland-2); }
+.poster-pink { grid-area: pink; --tint: var(--glass-pink); --photo: var(--photo-ireland-3); }
+.poster-ochre { grid-area: ochre; --tint: var(--glass-ochre); --photo: var(--photo-ireland-4); }
+.poster-portrait {
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    left: 50%;
+    width: 48%;
+    height: 105%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: var(--portrait) center bottom / contain no-repeat;
+}
+:is(.redesign-home, .redesign-archive) :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--poster-serif);
+    font-weight: 400;
+}
+:is(.redesign-home, .redesign-archive) h2 {
+    font-size: clamp(2.1rem, 6vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: .035em;
+    text-wrap: balance;
+}
+.redesign-home .bio,
+.redesign-archive .past-hero {
+    background: transparent;
+}
+.redesign-archive .past-hero {
+    padding: clamp(1.8rem, 5.4vw, 5.3rem) 0 0;
+    color: var(--poster-ink);
+}
+.redesign-archive .past .show-details { min-width: 0; overflow-wrap: anywhere; }
+/* Count only visible show rows, skipping year headings and upcoming dates. */
+.redesign-archive .past .show-item { --date-tint: var(--glass-olive); }
+.redesign-archive .past .show-item:nth-child(8n + 2 of .show-item:not(.is-future)) { --date-tint: var(--glass-rust); }
+.redesign-archive .past .show-item:nth-child(8n + 3 of .show-item:not(.is-future)) { --date-tint: var(--glass-teal); }
+.redesign-archive .past .show-item:nth-child(8n + 4 of .show-item:not(.is-future)) { --date-tint: var(--glass-purple); }
+.redesign-archive .past .show-item:nth-child(8n + 5 of .show-item:not(.is-future)) { --date-tint: var(--glass-green); }
+.redesign-archive .past .show-item:nth-child(8n + 6 of .show-item:not(.is-future)) { --date-tint: var(--glass-charcoal); }
+.redesign-archive .past .show-item:nth-child(8n + 7 of .show-item:not(.is-future)) { --date-tint: var(--glass-pink); }
+.redesign-archive .past .show-item:nth-child(8n + 8 of .show-item:not(.is-future)) { --date-tint: var(--glass-ochre); }
+.redesign-archive .past .show-date .day {
+    color: color-mix(in srgb, var(--date-tint) 45%, var(--poster-ink));
+}
+.redesign-archive .past .show-date .month {
+    color: color-mix(in srgb, var(--date-tint) 20%, var(--poster-ink));
+}
+:is(.redesign-home, .redesign-archive) :is(.btn, #mc-embedded-subscribe) {
+    color: #fff5eb;
+}
+.redesign-home #mc-embedded-subscribe-form #mce-EMAIL {
+    background: #f3dce7;
+}
+:is(.redesign-home, .redesign-archive) :focus-visible {
+    outline: 3px solid var(--poster-ink);
+    outline-offset: 4px;
+}
+.redesign-home .poster-tile:focus-visible {
+    outline-color: #fff5dd;
+    outline-offset: -4px;
+}
+.redesign-home [id] { scroll-margin-top: 1rem; }
+@media (max-width: 650px) {
+    .poster-sheet { width: 100%; }
+    .poster-masthead { width: min(88%, 35rem); margin: 0 auto .65rem; }
+    .poster-wordmark, .poster-tagline { letter-spacing: 0; }
+    .poster-grid {
+        /* Two full-width rows with the video spanning the center from the top. */
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "upcoming slate contact"
+            "merch slate band";
+        aspect-ratio: 1.545;
+    }
+    .poster-sepia, .poster-charcoal, .poster-pink,
+    .poster-green, .poster-ochre { display: none; }
+    a.poster-tile { font-size: clamp(.81rem, 4.65cqw, 1.65rem); }
+    .poster-portrait { width: 70%; height: 80%; }
+}
+
+/* Use the available width on short landscape screens while keeping the title compact. */
+@media (min-width: 651px) and (max-height: 500px) and (orientation: landscape) {
+    .poster-sheet { width: min(calc(100% - 2rem), 74rem); }
+    .poster-masthead { width: min(88%, 38rem); margin-inline: auto; }
+}
+
+/* Repeat the square, dark frames from the poster outside the hero. */
+:is(.redesign-home, .redesign-archive) {
+    --frame: 3px solid var(--poster-ink);
+}
+:is(.redesign-home, .redesign-archive) :is(.booking-info, .past-shows-link, .shows-link, .btn) {
+    border: var(--frame);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+.redesign-home .shows:not(.past) :is(.show-item, .show-date),
+.redesign-home :is(.social-link, #mc-embedded-subscribe-form #mce-EMAIL, #mc-embedded-subscribe) {
+    border: var(--frame);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+.redesign-home .shows:not(.past) .show-date {
+    width: 6.65rem;
+    min-width: 6.65rem;
+    aspect-ratio: 1;
+    justify-content: center;
+    padding: .35rem;
+    line-height: 1.05;
+    gap: .35rem;
+}
+.redesign-home .social-links { gap: clamp(.5rem, 3vw, 1rem); }
+.redesign-home .social-link {
+    width: clamp(2.85rem, 13vw, 3.6rem);
+    height: auto;
+    aspect-ratio: 1;
+    background-color: #f3dce7;
+}
+.redesign-home .social-link:hover { background-color: #fff5eb; }
+
+.redesign-home .merch > .container {
+    width: min(94%, 84rem);
+    max-width: none;
+    padding-inline: 0;
+    container-type: inline-size;
+}
+
+/* Native horizontal scrolling works without JavaScript; buttons are an enhancement. */
+.merch-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(72%, 15rem);
+    align-items: stretch;
+    gap: .85rem;
+    list-style: none;
+    padding: .35rem .35rem .75rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: .35rem;
+    text-align: left;
+}
+@container (min-width: 64rem) {
+    .merch-track { grid-auto-columns: calc((100% - 3.4rem) / 5); }
+}
+.merch-track li { min-width: 0; scroll-snap-align: start; }
+.merch-product {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: var(--frame);
+    color: var(--poster-ink);
+    background: #efdae3;
+    text-decoration: none;
+}
+.merch-product:hover .merch-product-name { text-decoration: underline; }
+.merch-product-media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+    background: var(--merch-color, #b68da2);
+    border-bottom: var(--frame);
+}
+.merch-product-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    inset: 0;
+    background: #fff;
+}
+.merch-product-media span {
+    font: 1.75rem/1 var(--poster-serif);
+    color: var(--poster-ink);
+    width: 100%;
+    padding: .75rem;
+}
+.merch-product-name {
+    display: block;
+    font: 1.2rem/1.15 var(--poster-serif);
+    padding: .65rem .75rem .75rem;
+}
+.merch-carousel-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: .45rem;
+    padding: 0 .35rem .35rem;
+}
+.merch-carousel-controls[hidden] { display: none; }
+.merch-carousel-controls button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: var(--frame);
+    border-radius: 0;
+    background: #f3dce7;
+    color: var(--poster-ink);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+.merch-carousel-controls button:hover:not(:disabled) { background: #fff5eb; }
+.merch-carousel-controls button:disabled { opacity: .42; cursor: default; }
+@media (max-width: 370px) {
+    .redesign-home #mc-embedded-subscribe { padding-inline: .9rem; }
+}
+.merch-product-photo-letters { --merch-color: #ad788f; }
+.merch-product-vertical { --merch-color: #8292a4; }
+.merch-product-media img[hidden] { display: none; }
+
+/* Keep dates and venues together in compact, balanced show rows. */
+.redesign-home .shows:not(.past) { white-space: normal; }
+.redesign-home .shows:not(.past) > .container { max-width: 680px; }
+.redesign-home .shows:not(.past) h2 { margin-bottom: 2rem; }
+.redesign-home .shows:not(.past) .shows-list { gap: .75rem; }
+.redesign-home .shows:not(.past) .show-item:not(.is-past) { display: grid; }
+.redesign-home .shows:not(.past) .show-item {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.1rem 1.25rem;
+    border: var(--frame);
+    text-align: left;
+}
+.redesign-home .shows:not(.past) .show-item:hover {
+    border-color: var(--poster-ink);
+}
+.redesign-home .shows:not(.past) .show-date {
+    width: 4.5rem;
+    min-width: 0;
+    padding: .35rem;
+    border: var(--frame);
+    background: var(--glass-rust);
+    font-family: var(--poster-serif);
+    gap: .15rem;
+}
+.redesign-home .shows:not(.past) .show-item:nth-child(3n + 2 of .show-item:not(.is-past)) .show-date { background: var(--glass-teal); }
+.redesign-home .shows:not(.past) .show-item:nth-child(3n of .show-item:not(.is-past)) .show-date { background: var(--glass-purple); }
+.redesign-home .shows:not(.past) .show-date :is(.month, .day) {
+    color: #fff;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+.redesign-home .shows:not(.past) .show-date .month { font-size: 1rem; }
+.redesign-home .shows:not(.past) .show-date .day { font-size: 2.3rem; }
+.redesign-home .shows:not(.past) .show-details { min-width: 0; text-align: left; }
+.redesign-home .shows:not(.past) .venue { line-height: 1.2; overflow-wrap: anywhere; }
+.redesign-home .shows:not(.past) .location { font-size: 1rem; }
+.redesign-home .shows:not(.past) .show-action {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    align-self: end;
+    justify-content: flex-end;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+}
+.redesign-home .shows:not(.past) .show-action .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    width: auto;
+    padding: .4rem .8rem;
+    white-space: nowrap;
+}
+.redesign-home .shows:not(.past) .past-shows-link-container {
+    margin-top: 1.5rem;
+    text-align: right;
+}
+.redesign-archive .booking-navigation {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    white-space: normal;
+}
+.redesign-archive .booking-navigation > .card,
+.redesign-archive .booking-navigation .booking-info { display: block; }
+.redesign-archive .booking.past .other-shows-link-container { text-align: left; }
+:is(.redesign-home, .redesign-archive) :is(.btn, .page-nav-link, #mc-embedded-subscribe) {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: var(--button-font-size, .8rem);
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    text-transform: none;
+}
+:is(.redesign-home, .redesign-archive) .page-nav-link {
+    --button-font-size: .75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-width: 9rem;
+    min-height: 44px;
+    padding: .6rem 1rem;
+    border: var(--frame);
+    border-radius: 0;
+    color: var(--poster-ink);
+    background: transparent;
+    text-decoration: none;
+    white-space: normal;
+    transition: background-color .2s ease;
+}
+:is(.redesign-home, .redesign-archive) .page-nav-link:hover {
+    border-color: var(--poster-ink);
+    background: rgb(255 245 221 / .3);
+    transform: none;
+}
+:is(.redesign-home, .redesign-archive) .page-nav-link .chevron-icon { margin: 0; }
+@media (max-width: 768px) {
+    .redesign-home .shows:not(.past) .show-item {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        gap: .75rem 1rem;
+        padding: 1rem;
+    }
+}
+
+/* On desktop, give the show dates the same horizontal presence as the poster. */
+@media (min-width: 960px) {
+    .redesign-home .rk-poster { padding-bottom: clamp(2.3rem, 4vw, 4rem); }
+    .redesign-home .shows:not(.past) { padding: 48px 0 64px; }
+    .redesign-home .shows:not(.past) > .container {
+        width: min(71%, 74rem);
+        max-width: none;
+        padding-inline: 0;
+    }
+    .redesign-home .shows:not(.past) .shows-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+    .redesign-home .shows:not(.past) .show-item {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        align-content: start;
+        justify-items: center;
+        gap: 1rem;
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+    .redesign-home .shows:not(.past) .show-details { text-align: center; }
+    .redesign-home .shows:not(.past) .show-action { justify-content: center; }
+}
+
+/* Keep the closing bio close to booking, with more presence on desktop. */
+.redesign-home .booking { padding-bottom: 1rem; }
+.redesign-home .bio { padding: 1rem 0 1.75rem; }
+.redesign-home .bio .container { max-width: 44rem; }
+.redesign-home .bio .text {
+    font-size: 1rem;
+    line-height: 1.6;
+    white-space: normal;
+    margin: 0;
+}
+
+@media (min-width: 960px) {
+    .redesign-home .bio { padding: 1.5rem 0 2.5rem; }
+    .redesign-home .bio .container {
+        width: min(71%, 56rem);
+        max-width: none;
+        padding-inline: 0;
+    }
+    .redesign-home .bio .text {
+        font-size: clamp(1.25rem, 1.6vw, 1.75rem);
+        line-height: 1.5;
+    }
+}
